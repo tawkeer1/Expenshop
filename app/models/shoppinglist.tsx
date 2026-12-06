@@ -18,7 +18,7 @@ export interface ExpenseItem {
   purchasedDate: string;
   quantity?: number;
   unitPrice?: number;
-  source?: "Monthly expense" | "Buy item";
+  source?: "Expenses" | "Monthly expense" | "Buy item";
 }
 
 export const getDateKey = (date: Date = new Date()) => {

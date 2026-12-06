@@ -2,11 +2,13 @@ import { getExpenseSummary, subscribeShoppingList } from "@/app/models/shoppingl
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
+import Ionicons from "@expo/vector-icons/build/Ionicons";
+import { Pressable, StyleSheet } from "react-native";
 import AddPanel from "../addpanel";
 
 export default function HomeScreen() {
   const [summary, setSummary] = useState(() => getExpenseSummary());
+  const [showSummary, setShowSummary] = useState(false);
 
   useEffect(() => {
     setSummary(getExpenseSummary());
@@ -21,18 +23,21 @@ export default function HomeScreen() {
   return (
     <ThemedView style={styles.mainContainer}>
       <ThemedView style={styles.summaryContainer}>
+        <Pressable onPress={() => setShowSummary((visible) => !visible)} accessibilityLabel={showSummary ? "Hide expense summary" : "Show expense summary"} style={styles.summaryToggle} hitSlop={8}>
+          <Ionicons name={showSummary ? "eye-off-outline" : "eye-outline"} size={22} color="#cbd5e1" />
+        </Pressable>
         <ThemedView style={styles.summaryGrid}>
           <ThemedView style={styles.summaryCard}>
             <ThemedText style={styles.summaryLabel}>Today</ThemedText>
-            <ThemedText style={styles.amount}>₹{summary.dailyTotal.toFixed(1)}</ThemedText>
+            <ThemedText style={styles.amount}>{showSummary ? `₹${summary.dailyTotal.toFixed(1)}` : "₹••••"}</ThemedText>
           </ThemedView>
           <ThemedView style={styles.summaryCard}>
             <ThemedText style={styles.summaryLabel}>This month</ThemedText>
-            <ThemedText style={styles.amount}>₹{summary.monthlyTotal.toFixed(1)}</ThemedText>
+            <ThemedText style={styles.amount}>{showSummary ? `₹${summary.monthlyTotal.toFixed(1)}` : "₹••••"}</ThemedText>
           </ThemedView>
           <ThemedView style={styles.summaryCard}>
             <ThemedText style={styles.summaryLabel}>This year</ThemedText>
-            <ThemedText style={styles.amount}>₹{summary.allTimeTotal.toFixed(1)}</ThemedText>
+            <ThemedText style={styles.amount}>{showSummary ? `₹${summary.yearlyTotal.toFixed(1)}` : "₹••••"}</ThemedText>
           </ThemedView>
         </ThemedView>
       </ThemedView>
@@ -63,6 +68,11 @@ const styles = StyleSheet.create({
     gap: 12,
     width: "100%",
     marginBottom: 12,
+  },
+  summaryToggle: {
+    alignSelf: "flex-end",
+    padding: 8,
+    marginBottom: 4,
   },
   summaryCard: {
     flex: 1,
